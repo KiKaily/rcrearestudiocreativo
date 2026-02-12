@@ -50,7 +50,7 @@ export const Partners = () => {
     <section className="py-20 px-4">
       <div className="max-w-6xl mx-auto">
         <h2 className="text-4xl font-bold text-center mb-12 text-white">
-          hemos trabajado con
+          hemos trabajado y colaborado con
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-8 items-center">
           {partners.map((partner, index) => (
@@ -61,20 +61,13 @@ export const Partners = () => {
               transition={{ delay: index * 0.1 }}
               className="aspect-square flex items-center justify-center p-4"
             >
-              <a 
-                href={partner.link} 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="transition-transform duration-300 hover:scale-105 w-full h-full flex items-center justify-center"
-              >
-                <OptimizedImage
-                  src={partner.image}
-                  alt={partner.name}
-                  className="max-w-full max-h-full object-contain"
-                  loading="lazy"
-                  sizes="(max-width: 768px) 50vw, 25vw"
-                />
-              </a>
+              <OptimizedImage
+                src={partner.image}
+                alt={partner.name}
+                className="max-w-full max-h-full object-contain"
+                loading="lazy"
+                sizes="(max-width: 768px) 50vw, 25vw"
+              />
             </motion.div>
           ))}
         </div>

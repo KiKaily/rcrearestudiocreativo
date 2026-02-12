@@ -29,7 +29,7 @@ export const Services = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
         >
-          nuestros servicios
+          nuestros ámbitos
         </motion.h2>
         
         <motion.div 

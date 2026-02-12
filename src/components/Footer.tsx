@@ -42,7 +42,7 @@ export const Footer = () => {
             <li><a href="#foto" onClick={handleScrollToSection('#foto')} className="hover:underline">foto</a></li>
             <li><a href="#video" onClick={handleScrollToSection('#video')} className="hover:underline">video</a></li>
             <li><a href="#team" onClick={handleScrollToSection('#team')} className="hover:underline">nosotros</a></li>
-            <li><a href="#partners" onClick={handleScrollToSection('#partners')} className="hover:underline">hemos trabajado con</a></li>
+            <li><a href="#partners" onClick={handleScrollToSection('#partners')} className="hover:underline">hemos trabajado y colaborado con</a></li>
           </ul>
         </motion.div>
 

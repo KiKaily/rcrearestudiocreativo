@@ -14,7 +14,7 @@ export const Header = () => {
     { name: "foto", href: "#foto" },
     { name: "video", href: "#video" },
     { name: "nosotros", href: "#team" },
-    { name: "hemos trabajado con", href: "#partners" },
+    { name: "hemos trabajado y colaborado con", href: "#partners" },
   ];
 
   const handleScrollToSection = (href: string) => (e: React.MouseEvent) => {
@@ -137,7 +137,7 @@ export const Header = () => {
                   { name: "foto", href: "#foto" },
                   { name: "video", href: "#video" },
                   { name: "nosotros", href: "#team" },
-                  { name: "hemos trabajado con", href: "#partners" },
+                  { name: "hemos trabajado y colaborado con", href: "#partners" },
                 ].map((item) => (
                   <li key={item.name}>
                     <a
