@@ -26,11 +26,11 @@ const Index = () => {
       <section id="portfolio">
         <Portfolio />
       </section>
-      <section id="foto">
-        <PhotoGallery />
-      </section>
       <section id="video">
         <VideoPortfolio />
+      </section>
+      <section id="foto">
+        <PhotoGallery />
       </section>
       <section id="team">
         <Team />

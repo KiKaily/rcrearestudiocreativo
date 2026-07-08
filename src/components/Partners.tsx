@@ -9,6 +9,21 @@ const partners = [
     link: "https://www.leonardomoscoso.com/"
   },
   {
+    name: "Annarmonía",
+    image: "/annarmonia_logo_blanco.png",
+    link: ""
+  },
+  {
+    name: "El Roure",
+    image: "./roure_blanco.png",
+    link: "https://www.elroure.org/es"
+  },
+  {
+    name: "Maitashi Natural Care",
+    image: "./maitashi_blanco.png",
+    link: "https://www.instagram.com/maitashi.therapies/?locale=it"
+  },
+  {
     name: "Cristina Minguillón",
     image: "./cm_blanco.png",
     link: "https://www.instagram.com/crisminguillon/"
@@ -17,11 +32,6 @@ const partners = [
     name: "Begoña González",
     image: "./begona_blanco.png",
     link: "https://www.instagram.com/begona_educacionviva/"
-  },
-  {
-    name: "El Roure",
-    image: "./roure_blanco.png",
-    link: "https://www.elroure.org/es"
   },
   {
     name: "Ajuntament",
@@ -37,11 +47,6 @@ const partners = [
     name: "La Casita",
     image: "./casita_blanco.png",
     link: ""
-  },
-  {
-    name: "Maitashi Natural Care",
-    image: "./maitashi_blanco.png",
-    link: "https://www.instagram.com/maitashi.therapies/?locale=it"
   }
 ];
 

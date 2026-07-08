@@ -12,37 +12,37 @@ const projects = [
     title: "Leonardo Moscoso",
     description: "diseño de marca, web, redes sociales",
     images: ["./leonardo1.webp", "./leonardo2.webp"],
-    link: "https://www.leonardomoscoso.com/", // Add the link here
+    link: "https://www.leonardomoscoso.com/",
+  },
+  {
+    title: "Annarmonía",
+    description: "diseño de marca",
+    image: "/annarmonia.png",
+    link: "https://www.instagram.com/annarmonia_/p/DaP1l3StiPL/",
+  },
+  {
+    title: "Experiencia Educativa El Roure",
+    description: "web, diseño gráfico, redes sociales, revista",
+    images: ["./elroure1.mp4", "./elroure2.webp", "./elroure3.webp", "./elroure4.webp", "./elroure5.webp"],
+    link: "http://lelroureorg.web.app",
   },
   {
     title: "Begoña González Minguillón",
     description: "diseño gráfico, redes sociales",
     image: "./begona.png",
-    link: "https://www.instagram.com/begona_educacionviva/", // Add the link here
-  },
-  {
-    title: "Cristina Minguillón",
-    description: "diseño gráfico, redes sociales",
-    image: "./babel1.webp",
-    link: "", // Add the link here
+    link: "https://www.instagram.com/begona_educacionviva/",
   },
   {
     title: "Librería Macondo",
     description: "diseño de marca",
     image: "./macondo.webp",
-    link: "", // Add the link here
+    link: "",
   },
   {
-    title: "Experiencia Educativa El roure",
-    description: "web, diseño gráfico, redes sociales, revista",
-    images: ["./elroure1.mp4", "./elroure2.webp", "./elroure3.webp", "./elroure4.webp", "./elroure5.webp"],
-    link: "", // Add the link here
-  },
-  {
-    title: "Kun Koro",
-    description: "diseño de marca, web",
-    image: "./kunkoro.webp",
-    link: "https://kunkoro.kiwi/", // Add the link here
+    title: "Cristina Minguillón",
+    description: "diseño gráfico, redes sociales",
+    image: "./babel1.webp",
+    link: "",
   },
 ];
 

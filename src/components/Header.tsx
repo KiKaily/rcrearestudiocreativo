@@ -11,8 +11,8 @@ export const Header = () => {
     { name: "inicio", href: "#hero" },
     { name: "servicios", href: "#services" },
     { name: "diseño gráfico y web", href: "#portfolio" },
-    { name: "foto", href: "#foto" },
     { name: "video", href: "#video" },
+    { name: "foto", href: "#foto" },
     { name: "nosotros", href: "#team" },
     { name: "hemos trabajado y colaborado con", href: "#partners" },
   ];
@@ -134,8 +134,8 @@ export const Header = () => {
                   { name: "inicio", href: "#hero" },
                   { name: "servicios", href: "#services" },
                   { name: "diseño gráfico y web", href: "#portfolio" },
-                  { name: "foto", href: "#foto" },
                   { name: "video", href: "#video" },
+                  { name: "foto", href: "#foto" },
                   { name: "nosotros", href: "#team" },
                   { name: "hemos trabajado y colaborado con", href: "#partners" },
                 ].map((item) => (

@@ -8,43 +8,78 @@ type VideoItem = {
   title: string;
   description: string;
   embedUrl: string;
+  videoSrc?: string;
   isHorizontal?: boolean;
+  isShortForm?: boolean;
 };
 
 const videoItems: VideoItem[] = [
   {
-    id: "2",
+    id: "h1",
+    title: "Video Horizontal A",
+    description: "Video en formato horizontal",
+    embedUrl: "https://www.youtube.com/embed/_kk8fHHmh_M?si=qHRx6W3dNh_kAR3D",
+    isHorizontal: true,
+  },
+  {
+    id: "s1",
+    title: "Short A1",
+    description: "Video corto disponible",
+    embedUrl: "https://www.youtube.com/embed/NBMx4Dhvul0",
+    isShortForm: true,
+  },
+  {
+    id: "s2",
+    title: "Short A2",
+    description: "Video corto disponible",
+    embedUrl: "https://www.youtube.com/embed/zhMRi2sR3ls",
+    isShortForm: true,
+  },
+  {
+    id: "s3",
+    title: "Short A3",
+    description: "Video corto disponible",
+    embedUrl: "https://www.youtube.com/embed/iuIxJHecfV8",
+    isShortForm: true,
+  },
+  {
+    id: "h2",
+    title: "Video Horizontal (original)",
+    description: "Video en formato horizontal",
+    embedUrl: "https://www.youtube.com/embed/_kk8fHHmh_M?si=qHRx6W3dNh_kAR3D",
+    isHorizontal: true,
+  },
+  {
+    id: "v1",
     title: "10 Anys d'arts amb caliu",
     description: "Reel resumen de evento",
-    embedUrl: "https://www.youtube.com/embed/NBMx4Dhvul0", // Replace with your actual Vimeo embed URL
-    isHorizontal: false,
+    embedUrl: "https://www.youtube.com/embed/NBMx4Dhvul0",
+    isShortForm: true,
   },
   {
-    id: "1",
+    id: "v2",
     title: "Video Portfolio",
     description: "Una selección de clips grabados para otros trabajos",
-    embedUrl: "https://www.youtube.com/embed/zhMRi2sR3ls", // Replace with your actual YouTube embed URL
-    isHorizontal: false,
+    embedUrl: "https://www.youtube.com/embed/zhMRi2sR3ls",
+    isShortForm: true,
   },
   {
-    id: "3",
+    id: "v3",
     title: "Testimonio de Débora",
     description: "Reel de promoción de la formación Savia, de El Roure",
-    embedUrl: "https://www.youtube.com/embed/iuIxJHecfV8", // Replace with your actual YouTube embed URL
-    isHorizontal: false,
-  },
-  {
-    id: "4",
-    title: "Video Horizontal",
-    description: "Video en formato horizontal",
-    embedUrl: "https://www.youtube.com/embed/_kk8fHHmh_M?si=qHRx6W3dNh_kAR3D", // Replace with your actual YouTube embed URL
-    isHorizontal: true,
+    embedUrl: "https://www.youtube.com/embed/iuIxJHecfV8",
+    isShortForm: true,
   },
 ];
 
 export const VideoPortfolio = () => {
-  const verticalVideos = videoItems.filter(video => !video.isHorizontal);
-  const horizontalVideos = videoItems.filter(video => video.isHorizontal);
+  // split into two groups (each: horizontal + 3 shorts)
+  const group1 = videoItems.slice(0, 4);
+  const group2 = videoItems.slice(4, 8);
+  const firstHorizontal = group1[0];
+  const firstShorts = group1.slice(1);
+  const secondHorizontal = group2[0];
+  const secondShorts = group2.slice(1);
 
   return (
     <section id="video" className="py-24 px-4 relative overflow-hidden">
@@ -95,27 +130,70 @@ export const VideoPortfolio = () => {
         </motion.p>
 
         <div className="relative">
-          {/* Desktop View: 3 vertical videos and 1 horizontal video */}
+          {/* Desktop View: horizontal video first, then three short-form placeholders */}
           <div className="hidden md:block">
-            <div className="grid md:grid-cols-3 gap-8 mb-16">
-              {verticalVideos.slice(0, 3).map((item, index) => (
-                <motion.div
-                  key={item.id}
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.2 }}
-                  className="relative"
-                >
-                  <div className="relative overflow-hidden rounded-lg bg-black/20 backdrop-blur-sm border border-white/10">
-                    <AspectRatio ratio={9/16} className="bg-black">
+            {/* First horizontal + its 3 shorts */}
+            {firstHorizontal && (
+              <motion.div
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.5, delay: 0.2 }}
+                className="w-full max-w-4xl mx-auto mb-16"
+              >
+                <div className="relative overflow-hidden rounded-lg bg-black/20 backdrop-blur-sm border border-white/10">
+                  <AspectRatio ratio={16/9} className="bg-black">
+                    {firstHorizontal.embedUrl ? (
                       <iframe 
-                        src={item.embedUrl}
-                        title={item.title}
+                        src={firstHorizontal.embedUrl}
+                        title={firstHorizontal.title}
                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                         allowFullScreen
                         className="w-full h-full"
                         loading="lazy"
                       />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-white">Horizontal video (próximamente)</div>
+                    )}
+                  </AspectRatio>
+                  <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
+                    <h3 className="text-xl font-bold text-white">{firstHorizontal.title}</h3>
+                    <p className="text-white/70 text-sm">{firstHorizontal.description}</p>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            <div className="grid md:grid-cols-3 gap-8 mb-16">
+              {firstShorts.map((item, index) => (
+                <motion.div
+                  key={item.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.4 + index * 0.15 }}
+                  className="relative"
+                >
+                  <div className="relative overflow-hidden rounded-lg bg-black/20 backdrop-blur-sm border border-white/10 min-h-[320px]">
+                    <AspectRatio ratio={9/16} className="bg-black">
+                      {item.videoSrc ? (
+                        <video
+                          src={item.videoSrc}
+                          controls
+                          playsInline
+                          preload="metadata"
+                          className="w-full h-full object-cover"
+                        />
+                      ) : item.embedUrl ? (
+                        <iframe 
+                          src={item.embedUrl}
+                          title={item.title}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                          className="w-full h-full"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-white">Short (próximamente)</div>
+                      )}
                     </AspectRatio>
                     <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
                       <h3 className="text-xl font-bold text-white">{item.title}</h3>
@@ -126,8 +204,8 @@ export const VideoPortfolio = () => {
               ))}
             </div>
 
-            {/* Horizontal video below */}
-            {horizontalVideos.length > 0 && (
+            {/* Second horizontal + its 3 shorts (original content) */}
+            {secondHorizontal && (
               <motion.div
                 initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -136,43 +214,136 @@ export const VideoPortfolio = () => {
               >
                 <div className="relative overflow-hidden rounded-lg bg-black/20 backdrop-blur-sm border border-white/10">
                   <AspectRatio ratio={16/9} className="bg-black">
-                    <iframe 
-                      src={horizontalVideos[0].embedUrl}
-                      title={horizontalVideos[0].title}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="w-full h-full"
-                      loading="lazy"
-                    />
+                    {secondHorizontal.videoSrc ? (
+                      <video
+                        src={secondHorizontal.videoSrc}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <iframe 
+                        src={secondHorizontal.embedUrl}
+                        title={secondHorizontal.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="w-full h-full"
+                        loading="lazy"
+                      />
+                    )}
                   </AspectRatio>
                   <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
-                    <h3 className="text-xl font-bold text-white">{horizontalVideos[0].title}</h3>
-                    <p className="text-white/70 text-sm">{horizontalVideos[0].description}</p>
+                    <h3 className="text-xl font-bold text-white">{secondHorizontal.title}</h3>
+                    <p className="text-white/70 text-sm">{secondHorizontal.description}</p>
                   </div>
                 </div>
               </motion.div>
             )}
+
+            <div className="grid md:grid-cols-3 gap-8 mb-16">
+              {secondShorts.map((item, index) => (
+                <motion.div
+                  key={item.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.8 + index * 0.15 }}
+                  className="relative"
+                >
+                  <div className="relative overflow-hidden rounded-lg bg-black/20 backdrop-blur-sm border border-white/10 min-h-[320px]">
+                    <AspectRatio ratio={9/16} className="bg-black">
+                      {item.videoSrc ? (
+                        <video
+                          src={item.videoSrc}
+                          controls
+                          playsInline
+                          preload="metadata"
+                          className="w-full h-full object-cover"
+                        />
+                      ) : item.embedUrl ? (
+                        <iframe 
+                          src={item.embedUrl}
+                          title={item.title}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                          className="w-full h-full"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-white">Short (próximamente)</div>
+                      )}
+                    </AspectRatio>
+                    <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
+                      <h3 className="text-xl font-bold text-white">{item.title}</h3>
+                      <p className="text-white/70 text-sm">{item.description}</p>
+                    </div>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
           </div>
 
-          {/* Mobile View: All videos stacked */}
+          {/* Mobile View: horizontal video first, then short-form placeholders */}
           <div className="md:hidden space-y-8">
-            {videoItems.map((item) => (
+            {/* Mobile: only first horizontal and its three shorts */}
+            {firstHorizontal && (
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                className="w-full max-w-xs mx-auto"
+              >
+                <div className="relative overflow-hidden rounded-lg bg-black/20 backdrop-blur-sm border border-white/10">
+                  <AspectRatio ratio={16/9} className="bg-black">
+                    {firstHorizontal.embedUrl ? (
+                      <iframe 
+                        src={firstHorizontal.embedUrl}
+                        title={firstHorizontal.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="w-full h-full"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-white">Horizontal video (próximamente)</div>
+                    )}
+                  </AspectRatio>
+                  <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
+                    <h3 className="text-xl font-bold text-white">{firstHorizontal.title}</h3>
+                    <p className="text-white/70 text-sm">{firstHorizontal.description}</p>
+                  </div>
+                </div>
+              </motion.div>
+            )}
+
+            {firstShorts.map((item) => (
               <motion.div
                 key={item.id}
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 className="w-full max-w-xs mx-auto"
               >
-                <div className="relative overflow-hidden rounded-lg bg-black/20 backdrop-blur-sm border border-white/10">
-                  <AspectRatio ratio={item.isHorizontal ? 16/9 : 9/16} className="bg-black">
-                    <iframe 
-                      src={item.embedUrl}
-                      title={item.title}
-                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                      allowFullScreen
-                      className="w-full h-full"
-                      loading="lazy"
-                    />
+                <div className="relative overflow-hidden rounded-lg bg-black/20 backdrop-blur-sm border border-white/10 min-h-[280px]">
+                  <AspectRatio ratio={9/16} className="bg-black">
+                    {item.videoSrc ? (
+                      <video
+                        src={item.videoSrc}
+                        controls
+                        playsInline
+                        preload="metadata"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : item.embedUrl ? (
+                      <iframe 
+                        src={item.embedUrl}
+                        title={item.title}
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                        allowFullScreen
+                        className="w-full h-full"
+                        loading="lazy"
+                      />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-white">Short (próximamente)</div>
+                    )}
                   </AspectRatio>
                   <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/80 to-transparent">
                     <h3 className="text-xl font-bold text-white">{item.title}</h3>

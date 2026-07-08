@@ -24,7 +24,7 @@ export const Footer = () => {
           <p>
             <a href="mailto:rcrear.com@gmail.com" className="hover:underline">rcrear.com@gmail.com</a>
             <br />
-            barcelona, españa
+            montseny, barcelona, españa
           </p>
         </motion.div>
 
@@ -39,8 +39,8 @@ export const Footer = () => {
             <li><a href="#hero" onClick={handleScrollToSection('#hero')} className="hover:underline">inicio</a></li>
             <li><a href="#services" onClick={handleScrollToSection('#services')} className="hover:underline">servicios</a></li>
             <li><a href="#portfolio" onClick={handleScrollToSection('#portfolio')} className="hover:underline">diseño gráfico y web</a></li>
-            <li><a href="#foto" onClick={handleScrollToSection('#foto')} className="hover:underline">foto</a></li>
             <li><a href="#video" onClick={handleScrollToSection('#video')} className="hover:underline">video</a></li>
+            <li><a href="#foto" onClick={handleScrollToSection('#foto')} className="hover:underline">foto</a></li>
             <li><a href="#team" onClick={handleScrollToSection('#team')} className="hover:underline">nosotros</a></li>
             <li><a href="#partners" onClick={handleScrollToSection('#partners')} className="hover:underline">hemos trabajado y colaborado con</a></li>
           </ul>
