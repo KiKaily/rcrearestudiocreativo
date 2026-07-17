@@ -49,7 +49,7 @@ export const Team = () => {
           className="max-w-2xl mx-auto text-center"
         >
           <p className="text-white opacity-90 text-lg leading-relaxed">
-            Somos un equipo de dos, formado por una diseñadora gráfica, artista, astróloga y terapeuta de IPC (integración psico-corporal), y un fotógrafo videógrafo, editor de video, creador de webs, terapeuta de IPC y acompañante infantil.
+            Somos un pareja formada por una diseñadora gráfica, artista y terapeuta de IPC (integración psico-corporal), y un fotógrafo videógrafo, editor de video, creador de webs, terapeuta de IPC y acompañante infantil.
           </p>
         </motion.div>
       </div>
