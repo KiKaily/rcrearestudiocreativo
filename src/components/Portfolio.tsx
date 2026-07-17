@@ -18,7 +18,7 @@ const projects = [
     title: "Annarmonía",
     description: "diseño de marca",
     image: "/annarmonia.png",
-    link: "https://www.instagram.com/annarmonia_/p/DaP1l3StiPL/",
+    link: "https://www.instagram.com/annarmonia_/",
   },
   {
     title: "Experiencia Educativa El Roure",
