@@ -16,8 +16,8 @@ type VideoItem = {
 const videoItems: VideoItem[] = [
   {
     id: "h1",
-    title: "Video Horizontal A",
-    description: "Video en formato horizontal",
+    title: "video tutorial juego de mesa",
+    description: "guión, set, grabación y edición video/audio",
     embedUrl: "https://www.youtube.com/embed/vu-06WAeeL8",
     isHorizontal: true,
   },
@@ -44,8 +44,8 @@ const videoItems: VideoItem[] = [
   },
   {
     id: "h2",
-    title: "Video Horizontal (original)",
-    description: "Video en formato horizontal",
+    title: "video receta sin sujeto",
+    description: "video de prueba",
     embedUrl: "https://www.youtube.com/embed/_kk8fHHmh_M?si=qHRx6W3dNh_kAR3D",
     isHorizontal: true,
   },
