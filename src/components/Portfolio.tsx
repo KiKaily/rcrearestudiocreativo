@@ -151,7 +151,9 @@ export const Portfolio = () => {
                         }}
                         muted
                         autoPlay
+                        loop={project.title === "Experiencia Educativa El Roure"}
                         playsInline
+                        preload="auto"
                         onEnded={() => totalItems > 1 && advanceMedia(project.title, totalItems)}
                       />
                     );
@@ -166,7 +168,7 @@ export const Portfolio = () => {
                         transition: `opacity ${FADE_DURATION}ms ease-in-out, transform 900ms cubic-bezier(0.22, 0.61, 0.36, 1)`,
                         opacity: fadeState[project.title] === false ? 0 : 1
                       }}
-                      loading="lazy"
+                      loading={index === 0 ? "eager" : "lazy"}
                       sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                     />
                   );

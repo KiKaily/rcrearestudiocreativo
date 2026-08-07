@@ -58,9 +58,6 @@ export const Services = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <h3 className="text-2xl font-bold text-white mb-6">
-            nuestro enfoque
-          </h3>
           <div className="space-y-6">
             <p className="text-white/90 text-lg leading-relaxed">
               usamos la comunicación honesta como base de todo nuestro trabajo, priorizando 

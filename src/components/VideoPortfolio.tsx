@@ -17,8 +17,8 @@ const videoItems: VideoItem[] = [
   {
     id: "h1",
     title: "video tutorial juego de mesa",
-    description: "guión, set, grabación y edición video/audio",
-    embedUrl: "https://www.youtube.com/embed/vu-06WAeeL8",
+    description: "guión, set, grabación, dirección de actor, iluminación, sonido y edición y montaje de audio/video",
+    embedUrl: "https://www.youtube.com/embed/vu-06WAeeL8?start=83",
     isHorizontal: true,
   },
   {
