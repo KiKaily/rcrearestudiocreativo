@@ -12,7 +12,7 @@ const projects = [
     title: "Leonardo Moscoso",
     description: "diseño de marca, web, redes sociales",
     images: ["./leonardo1.webp", "./leonardo2.webp"],
-    link: "https://www.leonardomoscoso.com/",
+    link: "",
   },
   {
     title: "Annarmonía",
@@ -24,7 +24,7 @@ const projects = [
     title: "Experiencia Educativa El Roure",
     description: "web, diseño gráfico, redes sociales, revista",
     images: ["./elroure1.mp4", "./elroure2.webp", "./elroure3.webp", "./elroure4.webp", "./elroure5.webp"],
-    link: "http://lelroureorg.web.app",
+    link: "https://elroureorg.web.app/",
   },
   {
     title: "Begoña González Minguillón",
@@ -179,7 +179,7 @@ export const Portfolio = () => {
                   <h3 className="text-xl font-bold mb-2">{project.title}</h3>
                   <p>{project.description}</p>
                   {project.link && (
-                    <p className="text-sm mt-2 opacity-80">Click para ver el proyecto</p>
+                    <p className="text-sm mt-2 opacity-80">click para ver el proyecto</p>
                   )}
                 </div>
               </div>

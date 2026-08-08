@@ -58,16 +58,7 @@ export const Services = () => {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <div className="space-y-6">
-            <p className="text-white/90 text-lg leading-relaxed">
-              usamos la comunicación honesta como base de todo nuestro trabajo, priorizando 
-              el respeto hacia las personas usuarias del contenido que creamos.
-            </p>
-            <p className="text-white/80 text-base leading-relaxed">
-              creemos en la transparencia, la autenticidad y en crear experiencias que 
-              conecten de manera genuina, sin manipulación ni invasión.
-            </p>
-          </div>
+          <div className="space-y-6" />
         </motion.div>
       </div>
     </section>
