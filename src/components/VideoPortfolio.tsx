@@ -32,7 +32,7 @@ const videoItems: VideoItem[] = [
     id: "s2",
     title: "Short A2",
     description: "Video corto disponible",
-    embedUrl: "https://www.youtube.com/embed/ap3hfQyFiRM",
+    embedUrl: "https://www.youtube.com/embed/NCs86wFyENQ",
     isShortForm: true,
   },
   {
