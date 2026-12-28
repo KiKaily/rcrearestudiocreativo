@@ -44,9 +44,9 @@ const videoItems: VideoItem[] = [
   },
   {
     id: "h2",
-    title: "video receta sin sujeto",
-    description: "video de prueba",
-    embedUrl: "https://www.youtube.com/embed/_kk8fHHmh_M?si=qHRx6W3dNh_kAR3D",
+    title: "video tutorial juego de mesa 2",
+    description: "guión, grabación, dirección de actor, iluminación, sonido y edición y montaje de audio/video",
+    embedUrl: "https://www.youtube.com/embed/fOll3xuqTXY?si=-V71NQrSNedqjbY6",
     isHorizontal: true,
   },
   {

@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { useState } from "react";
 import { Lightbox } from "./Lightbox";
 import { OptimizedImage } from "./OptimizedImage";
+import { useIsMobile } from "@/hooks/use-mobile";
 
 // Sample photo items
 const photoItems = [
@@ -12,7 +13,7 @@ const photoItems = [
   { id: "3", title: "Abeja", thumbnailUrl: "./fotos/3.jpg" },
   { id: "4", title: "Falda", thumbnailUrl: "./fotos/4.jpg" },
   { id: "5", title: "Zafu", thumbnailUrl: "./fotos/5.jpg" },
-  { id: "6", title: "Auriculoterapia", thumbnailUrl: "./fotos/13.webp" },
+  { id: "6", title: "Auriculoterapia", thumbnailUrl: "./fotos/13.png" },
   { id: "7", title: "Cortina", thumbnailUrl: "./fotos/7.jpg" },
   { id: "8", title: "Flor", thumbnailUrl: "./fotos/8.jpg" },
   { id: "18", title: "Trabajando", thumbnailUrl: "./fotos/18.jpg" },
@@ -40,6 +41,7 @@ const photoItems = [
 ];
 
 export const PhotoGallery = () => {
+  const isMobile = useIsMobile();
   const [currentPage, setCurrentPage] = useState(0);
   const photosPerPage = 15; // Reduced from 20 to 15 to fit 3 rows (5 photos per row)
   const totalPages = Math.ceil(photoItems.length / photosPerPage);
@@ -67,6 +69,10 @@ export const PhotoGallery = () => {
     currentPage * photosPerPage, 
     (currentPage + 1) * photosPerPage
   );
+  const photosToDisplay =
+    isMobile && visiblePhotos.length % 2 !== 0
+      ? visiblePhotos.slice(0, -1)
+      : visiblePhotos;
 
   return (
     <section id="foto" className="py-24 px-4 relative overflow-hidden">
@@ -118,7 +124,7 @@ export const PhotoGallery = () => {
 
         <div className="relative">
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-2 mb-8">
-            {visiblePhotos.map((item, index) => (
+            {photosToDisplay.map((item, index) => (
               <motion.div
                 key={item.id}
                 initial={{ opacity: 0, scale: 0.9 }}
